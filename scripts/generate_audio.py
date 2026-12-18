@@ -21,7 +21,7 @@ SETTINGS = {"stability": 0.5}       # v3 only accepts 0.0 / 0.5 / 1.0
 
 # Dutch picture words (same as PICTURES in game.js)
 WORDS = {
-    "a": "appel", "b": "beer", "c": "citroen", "d": "draak", "e": "eend",
+    "a": "appel", "b": "beer", "c": "citroen", "d": "draak", "e": "eenhoorn",
     "f": "fiets", "g": "giraf", "h": "hond", "i": "inktvis", "j": "jas",
     "k": "kat", "l": "leeuw", "m": "maan", "n": "neus", "o": "olifant",
     "p": "pinguïn", "q": "quiche", "r": "raket", "s": "slang", "t": "tijger",

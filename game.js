@@ -6,7 +6,7 @@
   // Dutch picture words: [emoji, word]. Spoken audio lives in audio/letters/<letter>.mp3
   const PICTURES = {
     A: ['🍎', 'appel'], B: ['🐻', 'beer'], C: ['🍋', 'citroen'], D: ['🐉', 'draak'],
-    E: ['🦆', 'eend'], F: ['🚲', 'fiets'], G: ['🦒', 'giraf'], H: ['🐶', 'hond'],
+    E: ['🦄', 'eenhoorn'], F: ['🚲', 'fiets'], G: ['🦒', 'giraf'], H: ['🐶', 'hond'],
     I: ['🦑', 'inktvis'], J: ['🧥', 'jas'], K: ['🐱', 'kat'], L: ['🦁', 'leeuw'],
     M: ['🌙', 'maan'], N: ['👃', 'neus'], O: ['🐘', 'olifant'], P: ['🐧', 'pinguïn'],
     Q: ['🥧', 'quiche'], R: ['🚀', 'raket'], S: ['🐍', 'slang'], T: ['🐯', 'tijger'],
@@ -138,6 +138,7 @@
     letters.forEach(L => clip(letterPath(L)));   // preload this round's audio
     const deck = buildDeck(letters);
 
+    board.dataset.count = cardCount;   // CSS picks the grid layout from this
     board.innerHTML = '';
     deck.forEach(c => {
       const el = document.createElement('button');
