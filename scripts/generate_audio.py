@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Generate the game's Dutch audio with ElevenLabs (voice: Lieke, model: v3).
 
-Usage: python3 -I scripts/generate_audio.py [--force]
+Usage: python3 -I scripts/generate_audio.py [--force] [letter ...]
+(letters limit the run to those letter clips, e.g. --force i y; praise is skipped then)
 Reads ELEVENLABS_API_KEY from .env (never printed).
 Writes audio/letters/<letter>.mp3 and audio/praise/<name>.mp3.
 Existing files are skipped unless --force is given (saves credits).
@@ -21,10 +22,10 @@ SETTINGS = {"stability": 0.5}       # v3 only accepts 0.0 / 0.5 / 1.0
 # Dutch picture words (same as PICTURES in game.js)
 WORDS = {
     "a": "appel", "b": "beer", "c": "citroen", "d": "draak", "e": "eend",
-    "f": "fiets", "g": "giraf", "h": "hond", "i": "ijsje", "j": "jas",
+    "f": "fiets", "g": "giraf", "h": "hond", "i": "inktvis", "j": "jas",
     "k": "kat", "l": "leeuw", "m": "maan", "n": "neus", "o": "olifant",
     "p": "pinguïn", "q": "quiche", "r": "raket", "s": "slang", "t": "tijger",
-    "u": "uil", "v": "vis", "w": "walvis", "x": "xylofoon", "y": "yoghurt",
+    "u": "uil", "v": "vis", "w": "walvis", "x": "xylofoon", "y": "yoyo",
     "z": "zebra",
 }
 
@@ -62,8 +63,10 @@ def synth(key, text):
 def main():
     force = "--force" in sys.argv
     key = load_key()
-    jobs = [("letters", n, t) for n, t in LETTERS.items()] + \
-           [("praise", n, t) for n, t in PRAISE.items()]
+    only = [a.lower() for a in sys.argv[1:] if not a.startswith("--")]
+    jobs = [("letters", n, t) for n, t in LETTERS.items() if not only or n in only]
+    if not only:
+        jobs += [("praise", n, t) for n, t in PRAISE.items()]
     for folder, name, text in jobs:
         path = ROOT / "audio" / folder / f"{name}.mp3"
         if path.exists() and not force:

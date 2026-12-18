@@ -7,11 +7,11 @@
   const PICTURES = {
     A: ['🍎', 'appel'], B: ['🐻', 'beer'], C: ['🍋', 'citroen'], D: ['🐉', 'draak'],
     E: ['🦆', 'eend'], F: ['🚲', 'fiets'], G: ['🦒', 'giraf'], H: ['🐶', 'hond'],
-    I: ['🍦', 'ijsje'], J: ['🧥', 'jas'], K: ['🐱', 'kat'], L: ['🦁', 'leeuw'],
+    I: ['🦑', 'inktvis'], J: ['🧥', 'jas'], K: ['🐱', 'kat'], L: ['🦁', 'leeuw'],
     M: ['🌙', 'maan'], N: ['👃', 'neus'], O: ['🐘', 'olifant'], P: ['🐧', 'pinguïn'],
     Q: ['🥧', 'quiche'], R: ['🚀', 'raket'], S: ['🐍', 'slang'], T: ['🐯', 'tijger'],
     U: ['🦉', 'uil'], V: ['🐟', 'vis'], W: ['🐳', 'walvis'], X: ['🎶', 'xylofoon'],
-    Y: ['🥛', 'yoghurt'], Z: ['🦓', 'zebra'],
+    Y: ['🪀', 'yoyo'], Z: ['🦓', 'zebra'],
   };
 
   // Recorded praise clips in audio/praise/<name>.mp3
@@ -157,7 +157,7 @@
     el.classList.add('flipped');
     el.setAttribute('aria-label', c.pic ? PICTURES[c.letter][1] : `Letter ${c.text}`);
     beep([520], 0.08);
-    play(letterPath(c.letter));
+    if (!c.pic) play(letterPath(c.letter));   // voice only on letter cards, never on pictures
 
     if (!first) { first = { el, c }; return; }
 
