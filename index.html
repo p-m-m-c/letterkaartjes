@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Letter Match Cards</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>🌈 Letterkaartjes</h1>
+    <div class="controls">
+      <div class="sizes" role="group" aria-label="Aantal kaartjes">
+        <button class="round size active" data-cards="8" aria-pressed="true" aria-label="8 kaartjes">8</button>
+        <button class="round size" data-cards="12" aria-pressed="false" aria-label="12 kaartjes">12</button>
+        <button class="round size" data-cards="16" aria-pressed="false" aria-label="16 kaartjes">16</button>
+      </div>
+      <button id="mode" class="round" aria-label="Wissel tussen hoofdletter-kleine letter en plaatjes" title="Letters / Plaatjes">🔤</button>
+      <button id="restart" class="round" aria-label="Nieuw spel" title="Nieuw spel">🔄</button>
+    </div>
+  </header>
+
+  <main>
+    <div id="board" class="board" aria-live="polite"></div>
+  </main>
+
+  <div id="win" class="win hidden" role="dialog" aria-label="Gelukt!">
+    <div class="win-box">
+      <div class="win-emoji" id="winEmoji">🎉</div>
+      <button id="next" class="big" aria-label="Volgende ronde">▶️</button>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
